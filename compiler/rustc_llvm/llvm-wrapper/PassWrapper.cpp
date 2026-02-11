@@ -465,7 +465,7 @@ extern "C" LLVMTargetMachineRef LLVMRustCreateTargetMachine(
   Options.EmitStackSizeSection = EmitStackSizeSection;
 
   if (ArgsCstrBuff != nullptr) {
-#if LLVM_VERSION_GE(20, 0)
+#if LLVM_VERSION_GE(20, 1)
     size_t buffer_offset = 0;
     assert(ArgsCstrBuff[ArgsCstrBuffLen - 1] == '\0');
     auto Arg0 = std::string(ArgsCstrBuff);
@@ -805,7 +805,7 @@ extern "C" LLVMRustResult LLVMRustOptimize(
   // the PassBuilder does not create a pipeline.
   std::vector<std::function<void(ModulePassManager &, OptimizationLevel)>>
       PipelineStartEPCallbacks;
-#if LLVM_VERSION_GE(20, 0)
+#if LLVM_VERSION_GE(20, 1)
   std::vector<std::function<void(ModulePassManager &, OptimizationLevel,
                                  ThinOrFullLTOPhase)>>
       OptimizerLastEPCallbacks;
@@ -864,7 +864,7 @@ extern "C" LLVMRustResult LLVMRustOptimize(
           SanitizerOptions->SanitizeDataFlowABIList +
               SanitizerOptions->SanitizeDataFlowABIListLen);
       OptimizerLastEPCallbacks.push_back(
-#if LLVM_VERSION_GE(20, 0)
+#if LLVM_VERSION_GE(20, 1)
           [ABIListFiles](ModulePassManager &MPM, OptimizationLevel Level,
                          ThinOrFullLTOPhase phase) {
 #else
@@ -881,7 +881,7 @@ extern "C" LLVMRustResult LLVMRustOptimize(
           /*CompileKernel=*/false,
           /*EagerChecks=*/true);
       OptimizerLastEPCallbacks.push_back(
-#if LLVM_VERSION_GE(20, 0)
+#if LLVM_VERSION_GE(20, 1)
           [Options](ModulePassManager &MPM, OptimizationLevel Level,
                     ThinOrFullLTOPhase phase) {
 #else
@@ -893,7 +893,7 @@ extern "C" LLVMRustResult LLVMRustOptimize(
 
     if (SanitizerOptions->SanitizeThread) {
       OptimizerLastEPCallbacks.push_back(
-#if LLVM_VERSION_GE(20, 0)
+#if LLVM_VERSION_GE(20, 1)
           [](ModulePassManager &MPM, OptimizationLevel Level,
              ThinOrFullLTOPhase phase) {
 #else
@@ -908,7 +908,7 @@ extern "C" LLVMRustResult LLVMRustOptimize(
     if (SanitizerOptions->SanitizeAddress ||
         SanitizerOptions->SanitizeKernelAddress) {
       OptimizerLastEPCallbacks.push_back(
-#if LLVM_VERSION_GE(20, 0)
+#if LLVM_VERSION_GE(20, 1)
           [SanitizerOptions, TM](ModulePassManager &MPM,
                                  OptimizationLevel Level,
                                  ThinOrFullLTOPhase phase) {
@@ -934,7 +934,7 @@ extern "C" LLVMRustResult LLVMRustOptimize(
     }
     if (SanitizerOptions->SanitizeHWAddress) {
       OptimizerLastEPCallbacks.push_back(
-#if LLVM_VERSION_GE(20, 0)
+#if LLVM_VERSION_GE(20, 1)
           [SanitizerOptions](ModulePassManager &MPM, OptimizationLevel Level,
                              ThinOrFullLTOPhase phase) {
 #else
@@ -1021,7 +1021,7 @@ extern "C" LLVMRustResult LLVMRustOptimize(
     for (const auto &C : PipelineStartEPCallbacks)
       C(MPM, OptLevel);
     for (const auto &C : OptimizerLastEPCallbacks)
-#if LLVM_VERSION_GE(20, 0)
+#if LLVM_VERSION_GE(20, 1)
       C(MPM, OptLevel, ThinOrFullLTOPhase::None);
 #else
       C(MPM, OptLevel);
@@ -1299,7 +1299,7 @@ struct LLVMRustThinLTOData {
 
   // Not 100% sure what these are, but they impact what's internalized and
   // what's inlined across modules, I believe.
-#if LLVM_VERSION_GE(20, 0)
+#if LLVM_VERSION_GE(20, 1)
   FunctionImporter::ImportListsTy ImportLists;
 #else
   DenseMap<StringRef, FunctionImporter::ImportMapTy> ImportLists;
@@ -1684,7 +1684,7 @@ extern "C" void LLVMRustComputeLTOCacheKey(RustStringRef KeyOut,
   const auto &ExportList = Data->ExportLists.lookup(ModId);
   const auto &ResolvedODR = Data->ResolvedODR.lookup(ModId);
   const auto &DefinedGlobals = Data->ModuleToDefinedGVSummaries.lookup(ModId);
-#if LLVM_VERSION_GE(20, 0)
+#if LLVM_VERSION_GE(20, 1)
   DenseSet<GlobalValue::GUID> CfiFunctionDefs;
   DenseSet<GlobalValue::GUID> CfiFunctionDecls;
 #else
@@ -1709,7 +1709,7 @@ extern "C" void LLVMRustComputeLTOCacheKey(RustStringRef KeyOut,
         GlobalValue::getGUID(GlobalValue::dropLLVMManglingEscape(Name)));
 #endif
 
-#if LLVM_VERSION_GE(20, 0)
+#if LLVM_VERSION_GE(20, 1)
   Key = llvm::computeLTOCacheKey(conf, Data->Index, ModId, ImportList,
                                  ExportList, ResolvedODR, DefinedGlobals,
                                  CfiFunctionDefs, CfiFunctionDecls);

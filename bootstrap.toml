@@ -1,0 +1,23 @@
+# Bootstrap configuration for building rustc with our custom LLVM (i8085 backend)
+# Rust 1.88.0 uses LLVM 20, matching our LLVM fork.
+change-id = 140732
+
+[llvm]
+# Don't download CI LLVM — we use our own custom build with i8085 backend
+download-ci-llvm = false
+# Don't build LLVM from Rust's bundled source — use our pre-built LLVM
+# (This is set per-target below via llvm-config)
+
+[build]
+# Only need stage 1 for cross-compilation
+build-stage = 1
+# Use our LLVM tools
+submodules = false
+# Extended tools we need
+extended = false
+
+[target.aarch64-apple-darwin]
+# Point to our custom LLVM build that includes both AArch64 and I8085 targets
+llvm-config = "/Users/andrewpullin/personal/llvm-8085/llvm-project/build-clang-8085/bin/llvm-config"
+# Our LLVM doesn't have Rust-specific patches
+llvm-has-rust-patches = false

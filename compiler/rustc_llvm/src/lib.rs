@@ -248,4 +248,12 @@ pub fn initialize_available_targets() {
         LLVMInitializeBPFAsmPrinter,
         LLVMInitializeBPFAsmParser
     );
+    init_target!(
+        llvm_component = "i8085",
+        LLVMInitializeI8085TargetInfo,
+        LLVMInitializeI8085Target,
+        LLVMInitializeI8085TargetMC,
+        LLVMInitializeI8085AsmPrinter,
+        LLVMInitializeI8085AsmParser
+    );
 }

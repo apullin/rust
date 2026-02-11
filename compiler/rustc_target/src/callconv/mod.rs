@@ -16,6 +16,7 @@ mod avr;
 mod bpf;
 mod csky;
 mod hexagon;
+mod i8085;
 mod loongarch;
 mod m68k;
 mod mips;
@@ -683,6 +684,7 @@ impl<'a, Ty> FnAbi<'a, Ty> {
             "amdgpu" => amdgpu::compute_abi_info(cx, self),
             "arm" => arm::compute_abi_info(cx, self),
             "avr" => avr::compute_abi_info(self),
+            "i8085" => i8085::compute_abi_info(self),
             "loongarch64" => loongarch::compute_abi_info(cx, self),
             "m68k" => m68k::compute_abi_info(self),
             "csky" => csky::compute_abi_info(self),

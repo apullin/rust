@@ -18,6 +18,6 @@ extended = false
 
 [target.aarch64-apple-darwin]
 # Point to our custom LLVM build that includes both AArch64 and I8085 targets
-llvm-config = "/Users/andrewpullin/personal/llvm-8085/llvm-project/build-clang-8085/bin/llvm-config"
+llvm-config = "../llvm-project/build-clang-8085/bin/llvm-config"
 # Our LLVM doesn't have Rust-specific patches
 llvm-has-rust-patches = false

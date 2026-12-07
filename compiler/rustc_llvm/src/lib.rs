@@ -248,4 +248,12 @@ pub fn initialize_available_targets() {
         LLVMInitializeBPFAsmPrinter,
         LLVMInitializeBPFAsmParser
     );
+    init_target!(
+        llvm_component = "tms9900",
+        LLVMInitializeTMS9900TargetInfo,
+        LLVMInitializeTMS9900Target,
+        LLVMInitializeTMS9900TargetMC,
+        LLVMInitializeTMS9900AsmPrinter,
+        LLVMInitializeTMS9900AsmParser
+    );
 }

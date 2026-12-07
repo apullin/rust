@@ -25,6 +25,7 @@ const OPTIONAL_COMPONENTS: &[&str] = &[
     "riscv",
     "xtensa",
     "bpf",
+    "tms9900",
 ];
 
 const REQUIRED_COMPONENTS: &[&str] =
